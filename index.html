@@ -868,7 +868,7 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(var
 .imgf input[type=file]{font-size:14px}
 #toast{position:fixed;left:50%;bottom:calc(var(--tabH) + 24px);transform:translate(-50%,20px);opacity:0;z-index:150;padding:10px 18px;border-radius:14px;background:#030a1c;color:#fff;font-family:var(--ml-d);font-weight:700;transition:.3s;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-.tile[href="#poster"]{grid-column:span 2}
+.tile[href="#poster"]{grid-column:auto}
 .pfbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .pfbar span{flex:1;font-family:var(--ml-d);font-weight:800;color:#e0137c}
 .pfwrap{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--sh2);height:calc(100dvh - 290px);min-height:480px}
@@ -1098,6 +1098,40 @@ body{background:#071634;color:var(--ink)}
 .appfoot img{height:44px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4));opacity:.95}
 .appfoot .af-l{font-family:var(--en);font-weight:700;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8ea5d6}
 .appfoot .af-t{font-family:var(--ml-d);font-weight:600;font-size:12px;color:#9fb3dc}
+
+.fdmain{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 20px;margin-bottom:18px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#ff8a3d,#e8590c 55%,#b8420a);box-shadow:0 0 0 2px rgba(255,214,130,.45),0 20px 40px rgba(0,0,0,.35)}
+.fdm-ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.2)}.fdm-ic svg{width:34px;height:34px}
+.fdm-k{display:inline-block;padding:3px 10px;border-radius:99px;background:#fff3c4;color:#8a3a00;font:800 12.5px var(--ml-d)}
+.fdm-t h3{margin:6px 0 2px;font:800 clamp(20px,5vw,26px) var(--ml-d)}.fdm-t p{margin:0;font:700 14px var(--en);opacity:.92}.fdm-t small{display:block;margin-top:6px;font:600 13.5px var(--ml-d);opacity:.92}
+.fdmain .btn{background:#fff!important;color:#c2410c!important}
+@media(max-width:560px){.fdmain{grid-template-columns:auto 1fr}.fdmain .btn{grid-column:1/-1;justify-content:center}}
+.fdstrip{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:0 0 16px;padding:12px 16px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#ff8a3d,#e8590c);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.fds-n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;color:#e8590c;font:900 20px var(--en)}
+.fds-t b{display:block;font:800 15.5px var(--ml-d)}.fds-t small{font:600 12.5px var(--ml-d);opacity:.92}.fdstrip .ch{font-size:24px;font-weight:800}
+.stsum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.stsum button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border-radius:20px;border:2px solid transparent;cursor:pointer;text-align:left;background:rgba(255,255,255,.08);color:#fff;transition:.2s}
+.stsum button span{font:800 15px var(--ml-d)}.stsum button b{font:900 34px/1 var(--en)}.stsum button small{font:600 12.5px var(--ml-d);opacity:.85}
+.stsum button[aria-pressed="true"]{background:var(--c);border-color:rgba(255,214,130,.7);box-shadow:0 14px 28px color-mix(in srgb,var(--c) 45%,transparent)}
+.stdist{margin-bottom:12px}.stdl{display:block;margin-bottom:8px;font:800 14px var(--ml-d);color:#ffd36a}
+.stdist .chips{flex-wrap:wrap}
+.stfind{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stf{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:18px;background:#fff;border-top:5px solid var(--c);box-shadow:var(--sh)}
+.stf span{font:800 13px var(--ml-d);color:var(--c)}.stf b{font:800 15.5px/1.3 var(--en)}
+.stf a{align-self:flex-start;display:inline-flex;gap:5px;align-items:center;margin-top:4px;padding:5px 12px;border-radius:99px;background:var(--c);color:#fff;text-decoration:none;font:800 13px var(--ml-d)}.stf a svg{width:14px;height:14px}
+.stlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.stc{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border-radius:20px;background:#fff;border-left:5px solid var(--c);box-shadow:var(--sh);animation:fadeUp .5s both;animation-delay:calc(var(--i)*35ms)}
+.stc.res{background:#fffbe6;border-left-color:#f5b93a}
+.stn{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff;font:900 20px var(--en)}
+.stc.res .stn{background:#f5b93a;color:#5a3d00}
+.stb h3{margin:0 0 6px;font:800 16px/1.3 var(--en);color:var(--ink)}
+.std{display:flex;flex-wrap:wrap;gap:6px}
+.std span{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 10%,#fff);font:800 13px var(--ml-d);color:color-mix(in srgb,var(--c) 80%,#000)}
+.std span i{font-style:normal;padding:1px 8px;border-radius:99px;background:var(--c);color:#fff;font:800 12px var(--en)}
+.std span.on{outline:2px solid var(--c)}
+.stres{display:inline-block;padding:3px 10px;border-radius:8px;background:#ffe066;color:#5a3d00;font:800 12.5px var(--en)}
+.stm{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.stm em{font-style:normal;font:700 12.5px var(--ml-d);color:var(--muted)}
+.stgo{padding:9px 14px}
+@media(max-width:520px){.stlist{grid-template-columns:1fr}.stc{grid-template-columns:40px minmax(0,1fr);gap:10px}.stn{width:40px;height:40px;font-size:18px}.stgo{grid-column:1/-1;justify-content:center}.stsum button b{font-size:28px}.stfind{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1144,6 +1178,7 @@ body{background:#071634;color:var(--ink)}
  <section class="screen" data-s="media"></section>
  <section class="screen" data-s="photos"></section>
  <section class="screen" data-s="food"></section>
+ <section class="screen" data-s="stay"></section>
  <section class="screen" data-s="notices"></section>
  <footer class="appfoot"><span class="af-l">Powered by</span><img data-kc alt="Kala Connect"><span class="af-t">65-ാമത് കേരള സ്കൂൾ കലോത്സവം · എറണാകുളം 2027 · റിസപ്ഷൻ കമ്മിറ്റി</span></footer>
  
@@ -1241,6 +1276,7 @@ I.lock=sv('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 
 I.up=sv('<path d="M12 19V5M5 12l7-7 7 7"/>');
 I.down2=sv('<path d="M12 5v14M19 12l-7 7-7-7"/>');
 I.stage=sv('<path d="M3 21V8l9-5 9 5v13M3 21h18M8 21v-6h8v6M3 8h18"/>');
+I.stay=sv('<path d="M2 19V6M2 15h20v4M2 11h7.5a2.5 2.5 0 0 1 2.5 2.5V15M12 15V9h6.5a3.5 3.5 0 0 1 3.5 3.5V15"/><circle cx="6" cy="8.5" r="1.8"/>');
 
 /* ---------- categories ---------- */
 const M={
@@ -1269,7 +1305,6 @@ function catOf(n){
 const V_DEF=[
  {id:'v1',no:'1',n:'St. Albert’s HSS',bl:'എറണാകുളം',short:'വേദി 1',q:'St. Albert\'s HSS, Ernakulam, Kochi',c:'#2563eb'},
  {id:'v2',no:'2',n:'St. Antony’s CGHSS',bl:'എറണാകുളം',short:'വേദി 2',q:'St. Antony\'s CGHSS, Ernakulam, Kochi',c:'#d6177a'},
- {id:'v3',no:'3',n:'Ernakulathappan Ground',bl:'എറണാകുളം',short:'വേദി 3',q:'Ernakulathappan Ground, Ernakulam, Kochi',c:'#e8590c'},
  {id:'v4',no:'4',n:'Marine Drive',bl:'എറണാകുളം',short:'വേദി 4',q:'Marine Drive, Ernakulam, Kochi',c:'#0e9aa0'},
  {id:'v5',no:'5',n:'Rajendra Maidanam',bl:'എറണാകുളം',short:'വേദി 5',q:'Rajendra Maidanam, Ernakulam, Kochi',c:'#7b4bb7'},
  {id:'v6',no:'6',n:'Durbar Hall',bl:'എറണാകുളം',short:'വേദി 6',q:'Durbar Hall, Ernakulam, Kochi',c:'#2e9e48'},
@@ -1299,7 +1334,7 @@ const V_DEF=[
  {id:'v30',no:'30',n:'SRV LP Auditorium',bl:'എറണാകുളം',short:'വേദി 30',q:'SRV LP Auditorium, Ernakulam, Kochi',c:'#ad1457'}
 ];
 const V=[],VB={};
-function setVenues(list){V.length=0;(list||[]).forEach(x=>{if(!x.id)x.id=x.uid||('x'+Math.random().toString(36).slice(2,8));if(!x.uid)x.uid=x.id;V.push(x)});for(const k in VB)delete VB[k];V.forEach(v=>VB[v.id]=v)}
+function setVenues(list){V.length=0;(list||[]).filter(x=>!/ernakulathappan/i.test(x.n||'')).forEach(x=>{if(!x.id)x.id=x.uid||('x'+Math.random().toString(36).slice(2,8));if(!x.uid)x.uid=x.id;V.push(x)});for(const k in VB)delete VB[k];V.forEach(v=>VB[v.id]=v)}
 setVenues(JSON.parse(JSON.stringify(V_DEF)));
 const H=[];
 const mapsDir=q=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);
@@ -1335,7 +1370,8 @@ const SCR={
  venues:{t:'വേദികൾ',s:'എറണാകുളം നഗരത്തിലെ മത്സര വേദികൾ'},
  map:{t:'3D വേദി മാപ്പ്',s:'വേദികളിൽ ഇപ്പോൾ എന്ത്'},
  notices:{t:'അറിയിപ്പുകൾ',s:'ഏറ്റവും പുതിയ വിവരങ്ങൾ'},
- food:{t:'ഫുഡ് കോർട്ട്',s:'ഭക്ഷണ കേന്ദ്രങ്ങളും ലൊക്കേഷനുകളും'},
+ food:{t:'ഫുഡ് കോർട്ട്',s:'ഭക്ഷണ വിതരണം · Ernakulathappan Ground'},
+ stay:{t:'താമസ കേന്ദ്രങ്ങൾ',s:'Accommodation Centres · ജില്ല തിരിച്ച്'},
  photos:{t:'ഫോട്ടോ ഗ്യാലറി',s:'കലോത്സവ ചിത്രങ്ങൾ'},
  media:{t:'മീഡിയ',s:'ചാനലുകൾ · ലൈവ് · ലിങ്കുകൾ'},
  poster:{t:'വിജയികളുടെ പോസ്റ്റർ',s:'പുതിയ പോസ്റ്റർ ഉടൻ'},
@@ -1345,7 +1381,7 @@ const SCR={
  results:{t:'മത്സരഫലങ്ങൾ',s:'65-ാമത് കേരള സ്കൂൾ കലോത്സവം'},
  gallery:{t:'ബ്രോഷർ',s:'ഔദ്യോഗിക പേജുകൾ'}
 };
-const ORDER=['home','notices','schedule','venues','food','photos','media','map','vehicles','info','gallery','poster','results','admin'];
+const ORDER=['home','notices','schedule','venues','food','stay','photos','media','map','vehicles','info','gallery','poster','results','admin'];
 const scr=n=>$(`.screen[data-s="${n}"]`);
 const head=(c,ic,en,ml,p)=>`<div class="sh" style="--c:${c}"><div class="t"><span class="num">${ic}</span><h2><span>${en}</span>${ml}</h2></div>${p?`<p>${p}</p>`:''}</div>`;
 
@@ -1354,7 +1390,8 @@ const TILES=()=>[
  ['notices','അറിയിപ്പുകൾ','ഏറ്റവും പുതിയ വിവരങ്ങൾ','#e0344f',I.bell,(ST.notices||[]).filter(x=>x.on!=='no').length||'0'],
  ['schedule','സമയക്രമം','5 ദിവസം · എല്ലാ ഇനങ്ങളും','#2563eb',I.cal,ITEMS.length||'⏳'],
  ['venues','വേദികൾ','എല്ലാ വേദികളും ലൊക്കേഷനും','#7b4bb7',I.stage,V.length],
- ['food','ഫുഡ് കോർട്ട്','ഭക്ഷണ കേന്ദ്രങ്ങൾ · ലൊക്കേഷൻ','#e8590c',I.food,(ST.food||[]).length||'🍛'],
+ ['food','ഫുഡ് കോർട്ട്','Ernakulathappan Ground','#e8590c',I.food,'🍛'],
+ ['stay','താമസ കേന്ദ്രങ്ങൾ','ജില്ല തിരിച്ച് · 27 കേന്ദ്രങ്ങൾ','#0f766e',I.stay||I.home,'🏨'],
  ['photos','ഫോട്ടോ ഗ്യാലറി','കലോത്സവ ചിത്രങ്ങൾ','#00897b',I.camera,(ST.photos||[]).length||'📷'],
  ['media','മീഡിയ','ചാനലുകൾ · ലൈവ്','#1565c0',I.tv,(ST.media||[]).length||'📺'],
  ['map','3D മാപ്പ്','ഇപ്പോൾ ഏത് വേദിയിൽ എന്ത്','#0e9aa0',I.map3,'3D'],
@@ -1543,6 +1580,7 @@ function openItem(id){
 function renderVenues(){
  const T=todayKey(),hm=istNow().hm;
  scr('venues').innerHTML=`${head('#7b4bb7',I.stage,'Stages','വേദികൾ',`എറണാകുളം നഗരത്തിലെ ${V.length} മത്സര വേദികൾ. "വഴി" ബട്ടൺ അമർത്തിയാൽ Google Maps-ൽ ലൊക്കേഷൻ തുറക്കും.`)}
+ <a class="fdstrip" href="#food"><span class="fds-n">3</span><span class="fds-t"><b>🍛 ഭക്ഷണ വിതരണ കേന്ദ്രം · Ernakulathappan Ground</b><small>പട്ടികയിലെ മൂന്നാം സ്ഥാനമായ Ernakulathappan Ground മത്സര വേദിയല്ല, പ്രധാന ഭക്ഷണശാലയാണ്.</small></span><span class="ch">›</span></a>
  <div class="vgrid">${V.map(v=>{const days=DAYS.map(d=>d[0]).filter(d=>ITEMS.some(x=>x.v===v.id&&x.d===d));const n=ITEMS.filter(x=>x.v===v.id).length;const now=T!=null?nowAt(v.id,T,hm):null;
   return `<article class="vc" style="--c:${v.c}">
   <div class="vh"><span class="vno">${v.no}</span><span class="vpin">${I.stage}</span><h3>${v.n}</h3><div class="en">${v.bl}</div></div>
@@ -1843,17 +1881,76 @@ function renderMedia(){
 }
 
 /* ----- FOOD COURT ----- */
+const FOOD_MAIN={name:'Ernakulathappan Ground',ml:'എറണാകുളത്തപ്പൻ ഗ്രൗണ്ട്',q:'Ernakulathappan Ground, Ernakulam, Kochi'};
+
 function renderFood(){
  const L=ST.food||[];
  scr('food').innerHTML=`${head('#e8590c',I.food,'Food Court','ഫുഡ് കോർട്ട്','മത്സരാർത്ഥികൾക്കും രക്ഷിതാക്കൾക്കും അധ്യാപകർക്കുമുള്ള ഭക്ഷണ കേന്ദ്രങ്ങൾ. "വഴി" അമർത്തിയാൽ ലൊക്കേഷൻ Google Maps-ൽ തുറക്കും.')}
- ${L.length?`<div class="fdgrid">${L.map((f,i)=>{const m=/^https?:/i.test(f.map||'')?f.map:mapsDir((f.map||f.loc||f.name||'')+', Ernakulam');return `<article class="fdc" style="--i:${Math.min(i,12)}">
+ <div class="fdmain"><div class="fdm-ic">${I.food}</div><div class="fdm-t"><span class="fdm-k">പ്രധാന ഭക്ഷണ വിതരണ കേന്ദ്രം</span><h3>${FOOD_MAIN.ml}</h3><p>${FOOD_MAIN.name} · എറണാകുളം</p><small>മത്സരാർത്ഥികൾക്കും എസ്കോർട്ടിങ് അധ്യാപകർക്കും ഒഫീഷ്യലുകൾക്കുമുള്ള ഭക്ഷണം ഇവിടെയാണ് വിതരണം ചെയ്യുന്നത്.</small></div><a class="btn pri" style="--c:#e8590c" href="${mapsDir(FOOD_MAIN.q)}" target="_blank" rel="noopener">${I.nav}വഴി കാണുക</a></div>
+ ${L.length?`<h3 class="sub-h">മറ്റ് ഭക്ഷണ കേന്ദ്രങ്ങൾ</h3><div class="fdgrid">${L.map((f,i)=>{const m=/^https?:/i.test(f.map||'')?f.map:mapsDir((f.map||f.loc||f.name||'')+', Ernakulam');return `<article class="fdc" style="--i:${Math.min(i,12)}">
   <div class="fdi">${f.photo?`<img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy">`:`<span class="fdph">${I.food}</span>`}${f.tag?`<span class="fdtag">${esc(f.tag)}</span>`:''}</div>
   <div class="fdb"><h3>${esc(f.name)}</h3>${f.loc?`<p class="fdl">${I.pin}<span>${esc(f.loc)}</span></p>`:''}
   <div class="meta">${f.time?`<span>${I.clock}${esc(f.time)}</span>`:''}${f.near?`<span>${I.stage}${esc(f.near)}</span>`:''}</div>
   ${f.desc?`<p class="fdd">${esc(f.desc)}</p>`:''}
   <div class="acts"><a class="btn pri" style="--c:#e8590c" href="${esc(m)}" target="_blank" rel="noopener">${I.nav}വഴി കാണുക</a>${f.phone?callBtns(f.phone):''}</div></div></article>`}).join('')}</div>`
- :`<div class="fdsoon"><span class="fdbig">${I.food}</span><h3>ഫുഡ് കോർട്ട് ലൊക്കേഷനുകൾ ഉടൻ</h3><p>ഭക്ഷണ കേന്ദ്രങ്ങളുടെ സ്ഥലവും സമയവും ഉടൻ ഇവിടെ ചേർക്കും.</p></div>`}`;
+ :''}`;
  tilt('.fdc',8,6);
+}
+
+
+/* ----- ACCOMMODATION CENTRES (KSK 2027 Ernakulam · Accommodation Allotment) ----- */
+const DML={TVM:'തിരുവനന്തപുരം',KLM:'കൊല്ലം',PTA:'പത്തനംതിട്ട',ALP:'ആലപ്പുഴ',KTM:'കോട്ടയം',IDK:'ഇടുക്കി',EKM:'എറണാകുളം',TSR:'തൃശ്ശൂർ',PKD:'പാലക്കാട്',MLP:'മലപ്പുറം',KKD:'കോഴിക്കോട്',WYD:'വയനാട്',KNR:'കണ്ണൂർ',KSD:'കാസർകോട്'};
+const DORD=['TVM','KLM','PTA','ALP','KTM','IDK','EKM','TSR','PKD','MLP','KKD','WYD','KNR','KSD'];
+/* [no, centre, rooms, [[district,count]...], maps query] — empty district list = RESERVE */
+const STAY={
+ g:[[1,'OLCG HS Thoppumpady','15',[['TVM',155]],"Our Lady's Convent Girls High School, Thoppumpady, Kochi"],
+  [2,'CCPLM HSS Perumanoor','10',[['IDK',50],['TSR',50]],'CCPLM Anglo Indian Higher Secondary School, Perumanoor, Thevara, Kochi'],
+  [3,'St. Thomas High School Perumanoor','10',[['MLP',100]],'St. Thomas High School, Perumanoor, Thevara, Kochi'],
+  [4,"St. Joseph's UPS Karithala, Karikkamuri",'8',[['KLM',80]],"St. Joseph's UP School, Karithala, Karikkamuri, Ernakulam"],
+  [5,"St. Mary's HSS Vallarpadom",'23',[['KKD',100],['PTA',53]],"St. Mary's Higher Secondary School, Vallarpadam, Kochi"],
+  [6,'CKC HS Ponnurunni','8',[['KNR',100]],'CKC High School, Ponnurunni, Vyttila, Kochi'],
+  [7,'St. George HS Poonithura','9',[['KTM',60],['EKM',25]],"St. George's High School, Poonithura, Kochi"],
+  [8,'Pious Girls HS Edappally','13',[['KSD',135]],'Pious Girls High School, Edappally, Kochi'],
+  [9,'Sacred Heart HSS Thevara','15',[['PKD',100],['ALP',50]],'Sacred Heart Higher Secondary School, Thevara, Kochi'],
+  [10,'Al Farookiya HSS Cheranalloor','10',[['WYD',75]],'Al Farookiya Higher Secondary School, Cheranalloor, Kochi'],
+  [11,'GGHSS Ernakulam','',[],'Government Girls Higher Secondary School, Ernakulam'],
+  [12,'Rajagiri HSS Kalamassery','',[],'Rajagiri Higher Secondary School, Kalamassery'],
+  [13,"St. Ann's HSS Eloor",'',[],"St. Ann's Higher Secondary School, Eloor"],
+  [14,'St. Joseph HSS Thripunithura','',[],"St. Joseph's Higher Secondary School, Thripunithura"]],
+ b:[[1,"St. Rita's HS Ponnurunni",'6',[['KTM',50]],"St. Rita's High School, Ponnurunni, Vyttila, Kochi"],
+  [2,'Sacred Heart HS Thevara','10',[['MLP',100]],'Sacred Heart High School, Thevara, Kochi'],
+  [3,'Model Technical HSS Kaloor','7',[['WYD',75]],'Model Technical Higher Secondary School, Kaloor, Kochi'],
+  [4,"St. Augustine's High School Kaloor",'13',[['TVM',110],['EKM',25]],"St. Augustine's High School, Kaloor, Kochi"],
+  [5,"St. Joseph's High School Chathiath",'10',[['PKD',100]],"St. Joseph's High School, Chathiath, Kochi"],
+  [6,'St. George Edappally','10',[['KNR',100]],"St. George's Higher Secondary School, Edappally, Kochi"],
+  [7,"St. Sebastian's HS Thoppumpady",'9+5',[['KLM',80],['IDK',50]],"St. Sebastian's High School, Thoppumpady, Kochi"],
+  [8,'MMOVHSS Panayappilly','10',[['PTA',60],['TSR',50]],'MMOVHSS Panayappilly, Mattancherry, Kochi'],
+  [9,"St. Mary's UP School Thevara",'10',[['KKD',100]],"St. Mary's UP School, Thevara, Kochi"],
+  [10,'Govt HSS Elamakkara','12',[['KSD',120]],'Government Higher Secondary School, Elamakkara, Kochi'],
+  [11,"St. Joachim's, Kaloor",'7',[['ALP',50]],"St. Joachim's High School, Kaloor, Kochi"],
+  [12,'GBHSS Thripunithura','',[],'Government Boys Higher Secondary School, Thripunithura'],
+  [13,'GVHSS Kalamassery','',[],'Government Vocational Higher Secondary School, Kalamassery']]
+};
+let stG='g',stD='';
+function renderStay(){
+ const tot=g=>STAY[g].reduce((a,r)=>a+r[3].reduce((x,y)=>x+y[1],0),0);
+ const rooms=g=>STAY[g].reduce((a,r)=>a+String(r[2]).split('+').reduce((x,y)=>x+(+y||0),0),0);
+ const L=STAY[stG].filter(r=>!stD||r[3].some(d=>d[0]===stD));
+ const find=stD?['g','b'].map(g=>[g,STAY[g].find(r=>r[3].some(d=>d[0]===stD))]):[];
+ const card=(r,i,g)=>{const res=!r[3].length,col=g==='g'?'#d6177a':'#2563eb';return `<article class="stc${res?' res':''}" style="--c:${col};--i:${Math.min(i,14)}">
+  <span class="stn">${r[0]}</span>
+  <div class="stb"><h3>${esc(r[1])}</h3>
+   ${res?'<span class="stres">RESERVE · കരുതൽ കേന്ദ്രം</span>':`<div class="std">${r[3].map(([d,n])=>`<span class="${d===stD?'on':''}"><b>${DML[d]}</b><i>${n}</i></span>`).join('')}</div>`}
+   <div class="stm">${r[2]?`<em>🚪 ${r[2]} മുറികൾ</em>`:''}${res?'':`<em>👥 ${r[3].reduce((x,y)=>x+y[1],0)} പേർ</em>`}</div></div>
+  <a class="btn pri stgo" style="--c:${col}" href="${mapsDir(r[4])}" target="_blank" rel="noopener">${I.nav}വഴി</a></article>`};
+ scr('stay').innerHTML=`${head('#0f766e',I.stay||I.home,'Accommodation','താമസ കേന്ദ്രങ്ങൾ','മത്സരാർത്ഥികൾക്കുള്ള താമസ സൗകര്യം — ജില്ല തിരഞ്ഞെടുത്താൽ നിങ്ങളുടെ കേന്ദ്രം കാണാം. "വഴി" Google Maps-ൽ ലൊക്കേഷൻ തുറക്കും.')}
+ <div class="stsum"><button type="button" data-stg="g" aria-pressed="${stG==='g'}" style="--c:#d6177a"><span>👧 പെൺകുട്ടികൾ</span><b>${STAY.g.length}</b><small>കേന്ദ്രങ്ങൾ · ${tot('g')} പേർ</small></button><button type="button" data-stg="b" aria-pressed="${stG==='b'}" style="--c:#2563eb"><span>👦 ആൺകുട്ടികൾ</span><b>${STAY.b.length}</b><small>കേന്ദ്രങ്ങൾ · ${tot('b')} പേർ</small></button></div>
+ <div class="stdist"><span class="stdl">📍 നിങ്ങളുടെ ജില്ല</span><div class="chips"><button type="button" class="chip" data-std="" aria-pressed="${!stD}"><i></i>എല്ലാം</button>${DORD.map(d=>`<button type="button" class="chip" data-std="${d}" aria-pressed="${stD===d}"><i></i>${DML[d]}</button>`).join('')}</div></div>
+ ${stD?`<div class="stfind">${find.map(([g,r])=>`<div class="stf" style="--c:${g==='g'?'#d6177a':'#2563eb'}"><span>${g==='g'?'👧 പെൺകുട്ടികൾ':'👦 ആൺകുട്ടികൾ'}</span>${r?`<b>${esc(r[1])}</b><a href="${mapsDir(r[4])}" target="_blank" rel="noopener">${I.nav}വഴി</a>`:'<b>—</b>'}</div>`).join('')}</div>`:''}
+ <div class="stlist">${L.length?L.map((r,i)=>card(r,i,stG)).join(''):'<div class="empty">ഈ ജില്ലയ്ക്ക് ഈ വിഭാഗത്തിൽ കേന്ദ്രമില്ല</div>'}</div>
+ <p class="note">ആധാരം: കേരള സ്കൂൾ കലോത്സവം, എറണാകുളം (ജനുവരി 4–8) — Accommodation Centres അലോട്ട്മെന്റ് പട്ടിക. മഞ്ഞ നിറത്തിൽ "RESERVE" എന്ന് കാണിച്ചവ കരുതൽ കേന്ദ്രങ്ങളാണ്.</p>`;
+ scr('stay').querySelectorAll('[data-stg]').forEach(b=>b.onclick=()=>{stG=b.dataset.stg;renderStay()});
+ scr('stay').querySelectorAll('[data-std]').forEach(b=>b.onclick=()=>{stD=b.dataset.std;renderStay()});
 }
 
 /* winners poster — new design will be added later */
@@ -2180,7 +2277,7 @@ document.addEventListener('click',async e=>{
 });
 
 /* ================= ROUTER ================= */
-const RENDER={home:renderHome,schedule:renderSchedule,venues:renderVenues,map:renderMap,vehicles:renderVehicles,info:renderInfo,gallery:renderGallery,results:renderResults,notices:renderNotices,food:renderFood,photos:renderPhotos,media:renderMedia,poster:renderPoster,admin:renderAdmin};
+const RENDER={home:renderHome,schedule:renderSchedule,venues:renderVenues,map:renderMap,vehicles:renderVehicles,info:renderInfo,gallery:renderGallery,results:renderResults,notices:renderNotices,food:renderFood,stay:renderStay,photos:renderPhotos,media:renderMedia,poster:renderPoster,admin:renderAdmin};
 const built={};
 const TABS=[['home','ഹോം',I.home,'#1f4fbf'],['schedule','സമയക്രമം',I.cal,'#c2185b'],['venues','വേദികൾ',I.stage,'#e8590c'],['map','3D മാപ്പ്',I.map3,'#0e9aa0'],['vehicles','വാഹനം',I.auto,'#d68a00']];
 $('#tabs').innerHTML=TABS.map(([k,n,ic,c])=>`<a href="#${k}" data-tab="${k}" style="--c:${c}">${ic}<span>${n}</span></a>`).join('');
