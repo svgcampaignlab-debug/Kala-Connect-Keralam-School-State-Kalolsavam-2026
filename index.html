@@ -1235,7 +1235,7 @@ html.is-app .instbtn{display:none}
   if(!/^https?:$/.test(location.protocol))return;
   var lk=document.getElementById('kxManifest');if(!lk)return;
   var base=new URL('./',location.href).href,start=location.origin+location.pathname;
-  var man={name:'കേരള സ്കൂൾ കലോത്സവം 2027 · Kala Connect',short_name:'Kalolsavam 2027',lang:'ml',id:start,start_url:start,scope:base,display:'standalone',orientation:'portrait',background_color:'#fffaf1',theme_color:'#0a1f4d',
+  var man={name:'കേരള സ്കൂൾ കലോത്സവം 2027 · Kala Connect',short_name:'Kalolsavam 2027',lang:'ml',id:base+'?app=kalolsavam-2027',start_url:base,scope:base,display:'standalone',orientation:'portrait',background_color:'#fffaf1',theme_color:'#0a1f4d',
    icons:[{src:IC.i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:IC.i512,sizes:'512x512',type:'image/png',purpose:'any'},{src:IC.m512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
   fetch(lk.href,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.icons||!j.icons.length)throw 0}).catch(function(){
    lk.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(man));
@@ -1265,7 +1265,7 @@ html.is-app .instbtn{display:none}
   /* ബ്രൗസർ ഇൻസ്റ്റാൾ അനുമതി തയ്യാറാക്കുന്നതുവരെ അൽപ്പം കാത്തിരിക്കും */
   msg('⏳ ഇൻസ്റ്റാൾ തയ്യാറാക്കുന്നു…');var done=false;
   waiters.push(function(p){if(done)return;done=true;run(p)});
-  setTimeout(function(){if(done)return;done=true;guide()},3500);
+  setTimeout(function(){if(done)return;done=true;guide()},6000);
  });
 })();
 </script>
