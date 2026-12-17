@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1f4d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kalolsavam 2027">
 <title>Kala Connect · 65-ാമത് കേരള സ്കൂൾ കലോത്സവം 2027 · എറണാകുളം</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1132,6 +1139,26 @@ body{background:#071634;color:var(--ink)}
 .stm{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.stm em{font-style:normal;font:700 12.5px var(--ml-d);color:var(--muted)}
 .stgo{padding:9px 14px}
 @media(max-width:520px){.stlist{grid-template-columns:1fr}.stc{grid-template-columns:40px minmax(0,1fr);gap:10px}.stn{width:40px;height:40px;font-size:18px}.stgo{grid-column:1/-1;justify-content:center}.stsum button b{font-size:28px}.stfind{grid-template-columns:1fr}}
+
+/* ===== Install App (PWA) ===== */
+.pubrow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.pubrow .pubc{margin-left:0;margin-right:0}
+.instbtn{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;padding:10px 16px 10px 12px;border-radius:999px;
+ background:linear-gradient(180deg,#2e9e48,#1d7a35);color:#fff;font-family:"Outfit",system-ui,sans-serif;font-weight:800;font-size:14px;letter-spacing:.02em;
+ box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35);animation:instpulse 2.6s ease-in-out infinite}
+.instbtn svg{width:20px;height:20px;flex:none}
+.instbtn:active{transform:scale(.96)}
+.instbtn:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+@keyframes instpulse{0%,100%{box-shadow:0 8px 18px rgba(0,0,0,.3),0 0 0 0 rgba(46,158,72,.55)}50%{box-shadow:0 8px 18px rgba(0,0,0,.3),0 0 0 9px rgba(46,158,72,0)}}
+@media (prefers-reduced-motion:reduce){.instbtn{animation:none}}
+html.is-app .instbtn{display:none}
+.insth{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.insth img{width:56px;height:56px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.insth b{display:block;font-family:"Outfit",system-ui,sans-serif;font-size:18px}
+.insth small{color:var(--muted)}
+.inststeps{margin:0;padding-left:22px;line-height:1.7}
+.inststeps li{margin:6px 0}
+.inststeps em{font-style:normal;font-weight:700;color:#1f4fbf}
 </style>
 </head>
 <body>
@@ -1194,6 +1221,37 @@ body{background:#071634;color:var(--ink)}
 <div class="crbtn"><button type="button" class="btn ghost" id="crno">റദ്ദാക്കുക</button><button type="button" class="btn pri" style="--c:#2e9e48" id="crok">✓ ശരി</button></div></div></div>
 <div class="lb" data-se id="lb" hidden><button class="x" id="lbx" aria-label="അടയ്ക്കുക">✕</button><button class="lbnav" id="lbp" aria-label="മുമ്പത്തേത്">‹</button><img id="lbimg" alt=""><button class="lbnav" id="lbn" aria-label="അടുത്തത്">›</button><p id="lbcap"></p></div>
 
+<script data-se>
+/* ===== Install App (PWA): manifest + service worker + install button ===== */
+(function(){
+ var standalone=function(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}};
+ if(standalone())document.documentElement.classList.add('is-app');
+ window.__kxInstall=null;
+ addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__kxInstall=e});
+ addEventListener('appinstalled',function(){window.__kxInstall=null;document.documentElement.classList.add('is-app');msg('✅ ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്തു — ഹോം സ്ക്രീനിൽ നോക്കുക')});
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+ function msg(m){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('data-se','');document.body.appendChild(t)}t.textContent=m;t.className='show';clearTimeout(t._t);t._t=setTimeout(function(){t.className=''},3200)}
+ function sheet(html){var b=document.getElementById('sheetBody'),s=document.getElementById('sheet');if(!b||!s){alert(html.replace(/<[^>]+>/g,' '));return}b.innerHTML=html;s.hidden=false}
+ function guide(){
+  var ua=navigator.userAgent||'',ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),framed=false;
+  try{framed=window.top!==window.self}catch(_){framed=true}
+  var steps=ios?
+   '<li>Safari-യിൽ ഈ പേജ് തുറക്കുക</li><li>താഴെയുള്ള <em>Share</em> ബട്ടൺ (⬆️) അമർത്തുക</li><li><em>Add to Home Screen</em> തിരഞ്ഞെടുക്കുക</li><li><em>Add</em> അമർത്തുക</li>':
+   '<li>Chrome ബ്രൗസറിൽ ഈ പേജ് തുറക്കുക</li><li>മുകളിൽ വലത് വശത്തെ <em>⋮</em> മെനു അമർത്തുക</li><li><em>Install app</em> / <em>Add to Home screen</em> തിരഞ്ഞെടുക്കുക</li><li><em>Install</em> അമർത്തുക</li>';
+  sheet('<button class="x" data-close aria-label="അടയ്ക്കുക">✕</button><div class="hd"></div>'+
+   '<div class="insth"><img src="icons/icon-192.png" alt=""><div><b>Install App</b><small>കേരള സ്കൂൾ കലോത്സവം 2027 · ഫോണിൽ ആപ്പായി</small></div></div>'+
+   (framed?'<p>ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാൻ ഈ പേജ് പുതിയ ടാബിൽ തുറക്കുക.</p><a class="btn pri" style="width:100%;margin-bottom:12px" href="'+location.href+'" target="_blank" rel="noopener">പുതിയ ടാബിൽ തുറക്കുക</a>':'')+
+   '<ol class="inststeps">'+steps+'</ol>');
+ }
+ document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-install]');if(!b)return;e.preventDefault();
+  if(standalone()){msg('✅ ആപ്പ് ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്');return}
+  var p=window.__kxInstall;
+  if(p){p.prompt();p.userChoice.then(function(r){window.__kxInstall=null;if(r&&r.outcome==='accepted')msg('✅ ഇൻസ്റ്റാൾ ചെയ്യുന്നു…')}).catch(function(){});return}
+  guide();
+ });
+})();
+</script>
 <script data-se>
 /* ===== ക്രമീകരണം: Google Apps Script വെബ് ആപ്പ് URL താഴെ ഉദ്ധരണിക്കുള്ളിൽ ചേർക്കുക ===== */
 window.KX_API_URL = window.KX_API_URL || "https://script.google.com/macros/s/AKfycbynq72O9qDsn17HLhFkhQZLSUK1RULHCTzZA3jhk8aSqTEcei12JlOF8fdYifNNYTIt/exec";
@@ -1303,35 +1361,32 @@ function catOf(n){
 
 /* ---------- venues ---------- */
 const V_DEF=[
- {id:'v1',no:'1',n:'St. Albert’s HSS',bl:'എറണാകുളം',short:'വേദി 1',q:'St. Albert\'s HSS, Ernakulam, Kochi',c:'#2563eb'},
- {id:'v2',no:'2',n:'St. Antony’s CGHSS',bl:'എറണാകുളം',short:'വേദി 2',q:'St. Antony\'s CGHSS, Ernakulam, Kochi',c:'#d6177a'},
- {id:'v4',no:'4',n:'Marine Drive',bl:'എറണാകുളം',short:'വേദി 4',q:'Marine Drive, Ernakulam, Kochi',c:'#0e9aa0'},
- {id:'v5',no:'5',n:'Rajendra Maidanam',bl:'എറണാകുളം',short:'വേദി 5',q:'Rajendra Maidanam, Ernakulam, Kochi',c:'#7b4bb7'},
- {id:'v6',no:'6',n:'Durbar Hall',bl:'എറണാകുളം',short:'വേദി 6',q:'Durbar Hall, Ernakulam, Kochi',c:'#2e9e48'},
- {id:'v7',no:'7',n:'Maharajas College Auditorium',bl:'എറണാകുളം',short:'വേദി 7',q:'Maharajas College Auditorium, Ernakulam, Kochi',c:'#c2185b'},
- {id:'v8',no:'8',n:'St. Mary’s CGHSS Open Stage',bl:'എറണാകുളം',short:'വേദി 8',q:'St. Mary\'s CGHSS Open Stage, Ernakulam, Kochi',c:'#d68a00'},
- {id:'v9',no:'9',n:'St Teresa’s CGHSS Auditorium',bl:'എറണാകുളം',short:'വേദി 9',q:'St Teresa\'s CGHSS Auditorium, Ernakulam, Kochi',c:'#1565c0'},
- {id:'v10',no:'10',n:'St. Joachim UPS Kaloor',bl:'എറണാകുളം',short:'വേദി 10',q:'St. Joachim UPS Kaloor, Ernakulam, Kochi',c:'#00897b'},
- {id:'v11',no:'11',n:'Fine Arts Hall',bl:'എറണാകുളം',short:'വേദി 11',q:'Fine Arts Hall, Ernakulam, Kochi',c:'#b3261e'},
- {id:'v12',no:'12',n:'SRV HSS Hall',bl:'എറണാകുളം',short:'വേദി 12',q:'SRV HSS Hall, Ernakulam, Kochi',c:'#6b3fa0'},
- {id:'v13',no:'13',n:'GGHS Hall',bl:'എറണാകുളം',short:'വേദി 13',q:'GGHS Hall, Ernakulam, Kochi',c:'#0284c7'},
- {id:'v14',no:'14',n:'Shikshak Sadan Hall',bl:'എറണാകുളം',short:'വേദി 14',q:'Shikshak Sadan Hall, Ernakulam, Kochi',c:'#5d4037'},
- {id:'v15',no:'15',n:'Chavara Cultural Center',bl:'എറണാകുളം',short:'വേദി 15',q:'Chavara Cultural Center, Ernakulam, Kochi',c:'#ad1457'},
- {id:'v16',no:'16',n:'St. Teresa’s LP School Auditorium',bl:'എറണാകുളം',short:'വേദി 16',q:'St. Teresa\'s LP School Auditorium, Ernakulam, Kochi',c:'#2563eb'},
- {id:'v17',no:'17',n:'St. Mary’s CGHSS Indoor Hall',bl:'എറണാകുളം',short:'വേദി 17',q:'St. Mary\'s CGHSS Indoor Hall, Ernakulam, Kochi',c:'#d6177a'},
- {id:'v18',no:'18',n:'Pandit Karuppan Hall',bl:'എറണാകുളം',short:'വേദി 18',q:'Pandit Karuppan Hall, Ernakulam, Kochi',c:'#e8590c'},
- {id:'v19',no:'19',n:'LMCC HSS Auditorium',bl:'എറണാകുളം',short:'വേദി 19',q:'LMCC HSS Auditorium, Ernakulam, Kochi',c:'#0e9aa0'},
- {id:'v20',no:'20',n:'LMCC LPS Hall',bl:'എറണാകുളം',short:'വേദി 20',q:'LMCC LPS Hall, Ernakulam, Kochi',c:'#7b4bb7'},
- {id:'v21',no:'21',n:'LMCC Classrooms',bl:'എറണാകുളം',short:'വേദി 21',q:'LMCC Classrooms, Ernakulam, Kochi',c:'#2e9e48'},
- {id:'v22',no:'22',n:'Darul Uloom VHSS HS Hall',bl:'എറണാകുളം',short:'വേദി 22',q:'Darul Uloom VHSS HS Hall, Ernakulam, Kochi',c:'#c2185b'},
- {id:'v23',no:'23',n:'Darul Uloom VHSS UP Hall',bl:'എറണാകുളം',short:'വേദി 23',q:'Darul Uloom VHSS UP Hall, Ernakulam, Kochi',c:'#d68a00'},
- {id:'v24',no:'24',n:'Town Hall',bl:'എറണാകുളം',short:'വേദി 24',q:'Town Hall, Ernakulam, Kochi',c:'#1565c0'},
- {id:'v25',no:'25',n:'Town Hall Mini Hall',bl:'എറണാകുളം',short:'വേദി 25',q:'Town Hall Mini Hall, Ernakulam, Kochi',c:'#00897b'},
- {id:'v26',no:'26',n:'St. Teresa’s CGHSS Class Room',bl:'എറണാകുളം',short:'വേദി 26',q:'St. Teresa\'s CGHSS Class Room, Ernakulam, Kochi',c:'#b3261e'},
- {id:'v27',no:'27',n:'St. Teresa’s CGHSS Class Room',bl:'എറണാകുളം',short:'വേദി 27',q:'St. Teresa\'s CGHSS Class Room, Ernakulam, Kochi',c:'#6b3fa0'},
- {id:'v28',no:'28',n:'St. Teresa’s CGHSS Class Room',bl:'എറണാകുളം',short:'വേദി 28',q:'St. Teresa\'s CGHSS Class Room, Ernakulam, Kochi',c:'#0284c7'},
- {id:'v29',no:'29',n:'St. Augustine’s HS Kaloor Ground',bl:'എറണാകുളം',short:'വേദി 29',q:'St. Augustine\'s HS Kaloor Ground, Ernakulam, Kochi',c:'#5d4037'},
- {id:'v30',no:'30',n:'SRV LP Auditorium',bl:'എറണാകുളം',short:'വേദി 30',q:'SRV LP Auditorium, Ernakulam, Kochi',c:'#ad1457'}
+ {id:'k1',no:'1',n:"മറൈൻ ഡ്രൈവ്",bl:"എറണാകുളം",short:'വേദി 1',q:"Marine Drive, Ernakulam, Kochi",c:'#e53935'},
+ {id:'k2',no:'2',n:"രാജേന്ദ്ര മൈതാനം",bl:"എറണാകുളം",short:'വേദി 2',q:"Rajendra Maidan, Ernakulam, Kochi",c:'#d6177a'},
+ {id:'k3',no:'3',n:"ദർബാർ ഹാൾ ഗ്രൗണ്ട്",bl:"എറണാകുളം",short:'വേദി 3',q:"Durbar Hall Ground, Ernakulam, Kochi",c:'#e8590c'},
+ {id:'k4',no:'4',n:"മഹാരാജാസ് കോളേജ് ഓഡിറ്റോറിയം",bl:"എറണാകുളം",short:'വേദി 4',q:"Maharajas College Auditorium, Ernakulam, Kochi",c:'#0e9aa0'},
+ {id:'k5',no:'5',n:"സെന്റ് മേരീസ് HS",bl:"മാർക്കറ്റ് റോഡ്",short:'വേദി 5',q:"St. Mary's CGHSS, Market Road, Ernakulam, Kochi",c:'#7b4bb7'},
+ {id:'k6',no:'6',n:"സെന്റ് ആന്റണീസ് HS",bl:"കച്ചേരിപ്പടി",short:'വേദി 6',q:"St. Antony's CGHSS, Kacheripady, Ernakulam, Kochi",c:'#2e9e48'},
+ {id:'k7',no:'7',n:"സെന്റ് തെരേസാസ് HS",bl:"എറണാകുളം",short:'വേദി 7',q:"St. Teresa's CGHSS, Ernakulam, Kochi",c:'#c2185b'},
+ {id:'k8',no:'8',n:"ഫൈൻ ആർട്സ് ഹാൾ",bl:"എറണാകുളം",short:'വേദി 8',q:"Fine Arts Hall, Ernakulam, Kochi",c:'#d68a00'},
+ {id:'k9',no:'9',n:"എസ്.ആർ.വി. HS ഓഡിറ്റോറിയം",bl:"എറണാകുളം",short:'വേദി 9',q:"SRV HSS, Ernakulam, Kochi",c:'#1565c0'},
+ {id:'k10',no:'10',n:"ഗവ. ഗേൾസ് HS ഓഡിറ്റോറിയം",bl:"എറണാകുളം",short:'വേദി 10',q:"Govt Girls HSS, Ernakulam, Kochi",c:'#00897b'},
+ {id:'k11',no:'11',n:"ശിക്ഷക് സദൻ ഹാൾ",bl:"കാരിക്കാമുറി",short:'വേദി 11',q:"Shikshak Sadan, Karikkamuri, Ernakulam, Kochi",c:'#b3261e'},
+ {id:'k12',no:'12',n:"ചാവറ കൾച്ചറൽ സെന്റർ",bl:"കാരിക്കാമുറി റോഡ്",short:'വേദി 12',q:"Chavara Cultural Centre, Karikkamuri Road, Ernakulam, Kochi",c:'#6b3fa0'},
+ {id:'k13',no:'13',n:"എസ്.ആർ.വി. എൽ.പി. സ്കൂൾ",bl:"എറണാകുളം",short:'വേദി 13',q:"SRV LP School, Ernakulam, Kochi",c:'#0284c7'},
+ {id:'k14',no:'14',n:"സെന്റ് മേരീസ് HS · Indoor Stage",bl:"മാർക്കറ്റ് റോഡ്",short:'വേദി 14',q:"St. Mary's CGHSS, Market Road, Ernakulam, Kochi",c:'#5d4037'},
+ {id:'k15',no:'15',n:"സെന്റ് അഗസ്റ്റിൻ HS",bl:"കലൂർ",short:'വേദി 15',q:"St. Augustine's HS, Kaloor, Kochi",c:'#ad1457'},
+ {id:'k16',no:'16',n:"എൽ.എം.സി.സി HS",bl:"പച്ചാളം",short:'വേദി 16',q:"LMCC HSS, Pachalam, Ernakulam, Kochi",c:'#2563eb'},
+ {id:'k17',no:'17',n:"LMCC HS · LP ഹാൾ",bl:"പച്ചാളം",short:'വേദി 17',q:"LMCC HSS, Pachalam, Ernakulam, Kochi",c:'#d6177a'},
+ {id:'k18',no:'18',n:"LMCC HS · ക്ലാസ് റൂം",bl:"പച്ചാളം",short:'വേദി 18',q:"LMCC HSS, Pachalam, Ernakulam, Kochi",c:'#e8590c'},
+ {id:'k19',no:'19',n:"ദാറുൽ ഉലൂം HSS · സ്റ്റേജ് (1)",bl:"പുല്ലേപ്പടി",short:'വേദി 19',q:"Darul Uloom HSS, Pullepady, Ernakulam, Kochi",c:'#0e9aa0'},
+ {id:'k20',no:'20',n:"ദാറുൽ ഉലൂം HSS · സ്റ്റേജ് (2)",bl:"പുല്ലേപ്പടി",short:'വേദി 20',q:"Darul Uloom HSS, Pullepady, Ernakulam, Kochi",c:'#7b4bb7'},
+ {id:'k21',no:'21',n:"ടൗൺ ഹാൾ · മെയിൻ ഹാൾ",bl:"എറണാകുളം",short:'വേദി 21',q:"Town Hall, Ernakulam, Kochi",c:'#2e9e48'},
+ {id:'k22',no:'22',n:"ടൗൺ ഹാൾ · മിനി ഹാൾ",bl:"എറണാകുളം",short:'വേദി 22',q:"Town Hall, Ernakulam, Kochi",c:'#c2185b'},
+ {id:'k23',no:'23',n:"സെന്റ് തെരേസാസ് HS (1)",bl:"എറണാകുളം",short:'വേദി 23',q:"St. Teresa's CGHSS, Ernakulam, Kochi",c:'#d68a00'},
+ {id:'k24',no:'24',n:"സെന്റ് തെരേസാസ് HS (2)",bl:"എറണാകുളം",short:'വേദി 24',q:"St. Teresa's CGHSS, Ernakulam, Kochi",c:'#1565c0'},
+ {id:'k25',no:'25',n:"സെന്റ് തെരേസാസ് HS (3)",bl:"എറണാകുളം",short:'വേദി 25',q:"St. Teresa's CGHSS, Ernakulam, Kochi",c:'#00897b'},
+ {id:'k26',no:'26',n:"മഹാരാജാസ് കോളേജ് ഗ്രൗണ്ട്",bl:"എറണാകുളം",short:'വേദി 26',q:"Maharajas College Ground, Ernakulam, Kochi",c:'#b3261e'}
 ];
 const V=[],VB={};
 function setVenues(list){V.length=0;(list||[]).filter(x=>!/ernakulathappan/i.test(x.n||'')).forEach(x=>{if(!x.id)x.id=x.uid||('x'+Math.random().toString(36).slice(2,8));if(!x.uid)x.uid=x.id;V.push(x)});for(const k in VB)delete VB[k];V.forEach(v=>VB[v.id]=v)}
@@ -1344,7 +1399,13 @@ const callBtns=p=>{const d=digits(p);if(!d)return'';const wa=d.length===10&&!d.s
 
 /* ---------- schedule ---------- */
 // [venue, sub(room/category), [[time,item],...]]
-const S={}; /* മത്സര സമയക്രമം അഡ്മിൻ പോർട്ടൽ വഴി ചേർക്കാം */
+const S={ /* 65-ാമത് സംസ്ഥാന സ്കൂൾ കലോത്സവം · പ്രോഗ്രാം കമ്മിറ്റി പ്രസിദ്ധീകരിച്ച മത്സര സമയക്രമം (മത്സരയിനങ്ങളും വേദികളും) */
+ 4:[["k1", "", [["9.30 AM", "ഉദ്ഘാടന സമ്മേളനം"], ["11.00 AM", "മോഹിനിയാട്ടം HS (G)"], ["3.00 PM", "സംഘനൃത്തം HS"]]], ["k2", "", [["10.30 AM", "പണിയനൃത്തം HSS"], ["3.00 PM", "പണിയനൃത്തം HS"]]], ["k3", "", [["10.30 AM", "പഞ്ചവാദ്യം HS"], ["4.00 PM", "ഒപ്പന HSS"]]], ["k4", "", [["10.30 AM", "മംഗലംകളി HS"], ["3.00 PM", "മംഗലംകളി HSS"]]], ["k5", "", [["10.30 AM", "കുച്ചുപ്പുടി HS (G)"], ["3.00 PM", "കുച്ചുപ്പുടി HSS (G)"]]], ["k6", "", [["10.30 AM", "ഭരതനാട്യം HSS (G)"], ["2.00 PM", "അറബനമുട്ട് HS"]]], ["k7", "", [["10.30 AM", "ചാക്യാർകൂത്ത് HS"], ["4.00 PM", "നങ്ങ്യാർകൂത്ത് HS"]]], ["k8", "", [["10.30 AM", "ചവിട്ടുനാടകം HS"]]], ["k9", "", [["10.30 AM", "കഥകളി സിംഗിൾ HS (B)"], ["3.00 PM", "കഥകളി ഗ്രൂപ്പ് HS"]]], ["k10", "", [["10.30 AM", "ഉറുദു ഗസൽ ആലാപനം HSS"], ["3.00 PM", "ഉറുദു ഗസൽ ആലാപനം HS"]]], ["k11", "", [["10.30 AM", "ലളിതഗാനം HS (B)"], ["2.00 PM", "ലളിതഗാനം HS (G)"]]], ["k12", "", [["10.30 AM", "വീണ HS"], ["2.00 PM", "വീണ/വിചിത്രവീണ HSS"], ["5.00 PM", "ക്ലാർനെറ്റ്/ബ്യൂഗിൾ (സിംഗിൾ) HSS"]]], ["k13", "", [["10.30 AM", "ഗിറ്റാർ HS"], ["2.00 PM", "ഗിറ്റാർ HSS"]]], ["k14", "", [["10.30 AM", "പ്രസംഗം മലയാളം HS"], ["1.00 PM", "പ്രസംഗം മലയാളം HSS"], ["3.00 PM", "പദ്യം ചൊല്ലൽ മലയാളം HS"], ["5.00 PM", "പദ്യം ചൊല്ലൽ മലയാളം HSS"]]], ["k15", "", [["10.30 AM", "പദ്യം ചൊല്ലൽ കന്നട HSS"], ["1.00 PM", "പദ്യം ചൊല്ലൽ കന്നട HS"], ["3.00 PM", "പ്രസംഗം കന്നട HS"]]], ["k16", "സംസ്കൃതോത്സവം", [["10.30 AM", "സംസ്കൃത നാടകം HS"]]], ["k17", "സംസ്കൃതോത്സവം", [["10.30 AM", "അഷ്ടപദി HS (B)"], ["2.00 PM", "അഷ്ടപദി HS (G)"], ["5.00 PM", "പദ്യം ചൊല്ലൽ സംസ്കൃതം HS"], ["6.30 PM", "പദ്യം ചൊല്ലൽ സംസ്കൃതം HSS (ജനറൽ)"]]], ["k18", "സംസ്കൃതോത്സവം", [["10.30 AM", "ഉപന്യാസ രചന സംസ്കൃതം HSS (ജനറൽ)"], ["1.00 PM", "ഉപന്യാസ രചന സംസ്കൃതം HS"], ["3.00 PM", "സമസ്യാപൂരണം സംസ്കൃതം HS"], ["5.00 PM", "പ്രശ്നോത്തരി സംസ്കൃതം HS"]]], ["k19", "അറബിക് കലോത്സവം", [["10.30 AM", "അറബി ഗാനം HS (B)"], ["1.00 PM", "അറബി ഗാനം HS (G)"], ["3.00 PM", "മോണോ ആക്ട് HS"]]], ["k20", "അറബിക് കലോത്സവം", [["10.30 AM", "ഖുർആൻ പാരായണം HS"], ["1.00 PM", "മുശാറ (അക്ഷരശ്ലോകം) HS"], ["3.00 PM", "സംഭാഷണം HS"]]], ["k21", "", [["10.30 AM", "സ്കിറ്റ് ഇംഗ്ലീഷ് HS"]]], ["k22", "", [["10.30 AM", "ദേശഭക്തിഗാനം HSS"], ["3.00 PM", "സംഘഗാനം HSS"]]], ["k23", "", [["10.30 AM", "കാർട്ടൂൺ HSS"], ["1.00 PM", "കാർട്ടൂൺ HS"], ["3.00 PM", "കൊളാഷ് HSS"]]], ["k24", "", [["10.30 AM", "കഥാരചന മലയാളം HS"], ["1.00 PM", "കവിതാരചന മലയാളം HS"], ["4.00 PM", "കഥാരചന മലയാളം HSS"]]], ["k25", "", [["10.30 AM", "ഉപന്യാസ രചന ഉറുദു HS"], ["2.00 PM", "ഉപന്യാസ രചന ഉറുദു HSS"], ["4.00 PM", "കവിതാരചന തമിഴ് HS"]]]],
+ 5:[["k1", "", [["9.30 AM", "ഭരതനാട്യം HS (G)"], ["2.00 PM", "ഒപ്പന HS (G)"]]], ["k2", "", [["9.30 AM", "നാടോടിനൃത്തം HS (G)"], ["2.00 PM", "ഭരതനാട്യം HSS (B)"]]], ["k3", "", [["9.30 AM", "നാടോടിനൃത്തം HSS (G)"], ["2.00 PM", "തിരുവാതിരക്കളി HSS"]]], ["k4", "", [["9.30 AM", "ഇരുളനൃത്തം HS"], ["3.00 PM", "ഇരുളനൃത്തം HSS"]]], ["k5", "", [["9.30 AM", "കേരളനടനം HSS (B)"], ["2.00 PM", "മാർഗ്ഗംകളി HSS"]]], ["k6", "", [["9.30 AM", "മോഹിനിയാട്ടം HSS (G)"], ["2.00 PM", "അറബനമുട്ട് HSS"]]], ["k7", "", [["9.30 AM", "ചാക്യാർകൂത്ത് HSS"], ["3.00 PM", "നങ്ങ്യാർകൂത്ത് HSS"]]], ["k8", "", [["9.30 AM", "നാടകം HSS"]]], ["k9", "", [["9.30 AM", "കഥകളി സിംഗിൾ HSS (B)"], ["2.00 PM", "കഥകളി ഗ്രൂപ്പ് HSS"]]], ["k10", "", [["9.30 AM", "കഥകളി സംഗീതം HSS (G)"], ["12.00 PM", "കഥകളി സംഗീതം HS (B)"], ["3.00 PM", "കഥകളി സംഗീതം HSS (B)"]]], ["k11", "", [["9.30 AM", "ലളിതഗാനം HSS (G)"], ["12.00 PM", "ലളിതഗാനം HSS (B)"]]], ["k12", "", [["9.30 AM", "ഓടക്കുഴൽ HS"], ["1.00 PM", "ഓടക്കുഴൽ HSS"], ["4.00 PM", "സംഘഗാനം HS"]]], ["k13", "", [["9.30 AM", "പദ്യം ചൊല്ലൽ അറബിക് (ജനറൽ) HSS"], ["10.30 AM", "പദ്യം ചൊല്ലൽ അറബിക് (ജനറൽ) HS"], ["2.00 PM", "മദ്ദളം HS"], ["5.00 PM", "ട്രിപ്പിൾ/ജാസ് HSS"]]], ["k14", "", [["9.30 AM", "പദ്യം ചൊല്ലൽ ഇംഗ്ലീഷ് HS"], ["10.30 AM", "പദ്യം ചൊല്ലൽ ഇംഗ്ലീഷ് HSS"], ["2.00 PM", "പ്രസംഗം ഇംഗ്ലീഷ് HS"], ["4.00 PM", "പ്രസംഗം ഇംഗ്ലീഷ് HSS"]]], ["k15", "", [["9.30 AM", "ചെണ്ട/തായമ്പക HSS"], ["2.00 PM", "ചെണ്ടമേളം HS"], ["5.00 PM", "പഞ്ചവാദ്യം HSS"]]], ["k16", "സംസ്കൃതോത്സവം", [["9.30 AM", "കൂടിയാട്ടം HS"]]], ["k17", "സംസ്കൃതോത്സവം", [["9.30 AM", "ചമ്പു പ്രഭാഷണം HS"], ["2.00 PM", "പ്രഭാഷണം HS"], ["4.00 PM", "പ്രസംഗം സംസ്കൃതം HSS (ജനറൽ)"]]], ["k18", "സംസ്കൃതോത്സവം", [["9.30 AM", "കഥാരചന സംസ്കൃതം HS"], ["2.00 PM", "കവിതാരചന സംസ്കൃതം HS"]]], ["k19", "അറബിക് കലോത്സവം", [["9.30 AM", "അറബിക് സെമിനാർ"], ["10.30 AM", "അറബിക് പദ്യം ചൊല്ലൽ HS (B)"], ["2.00 PM", "അറബിക് പദ്യം ചൊല്ലൽ HS (G)"], ["4.00 PM", "പ്രസംഗം അറബിക് HSS (ജനറൽ)"]]], ["k20", "അറബിക് കലോത്സവം", [["9.30 AM", "നിഘണ്ടു നിർമ്മാണം HS"], ["10.30 AM", "പ്രശ്നോത്തരി HS"], ["2.00 PM", "അടിക്കുറിപ്പ് HS"]]], ["k21", "", [["9.30 AM", "കുച്ചുപ്പുടി HS (B)"], ["2.00 PM", "പൂരക്കളി HS"]]], ["k22", "", [["9.30 AM", "തുള്ളൽ HS (G)"], ["2.00 PM", "തുള്ളൽ HS (B)"]]], ["k23", "", [["9.30 AM", "ചിത്രരചന പെൻസിൽ HS"], ["10.30 AM", "ചിത്രരചന ജലച്ചായം HS"], ["3.00 PM", "ചിത്രരചന എണ്ണച്ചായം HS"]]], ["k24", "", [["9.30 AM", "കവിതാരചന മലയാളം HSS"], ["10.30 AM", "ഉപന്യാസ രചന മലയാളം HS"], ["2.30 PM", "ഉപന്യാസ രചന മലയാളം HSS"], ["4.30 PM", "കവിതാരചന കന്നട HS"]]], ["k25", "", [["9.30 AM", "ക്വിസ് ഉറുദു HSS"], ["12.00 PM", "കഥാരചന അറബിക് HSS"], ["2.00 PM", "കവിതാരചന അറബിക് HSS"], ["4.00 PM", "ഉപന്യാസ രചന അറബിക് HSS"]]], ["k26", "", [["9.30 AM", "ബാൻഡ് മേളം HS"]]]],
+ 6:[["k1", "", [["9.30 AM", "തിരുവാതിരക്കളി HS"], ["2.00 PM", "മാർഗ്ഗംകളി HS"]]], ["k2", "", [["9.30 AM", "ഭരതനാട്യം HS (B)"], ["2.00 PM", "പരിചമുട്ട് HS"]]], ["k3", "", [["9.30 AM", "കോൽക്കളി HS"], ["2.00 PM", "വൃന്ദവാദ്യം HS"]]], ["k4", "", [["9.30 AM", "പളിയനൃത്തം HS"], ["3.00 PM", "പളിയനൃത്തം HSS"]]], ["k5", "", [["9.30 AM", "മിമിക്രി HSS (B)"], ["10.30 AM", "മിമിക്രി HSS (G)"], ["2.00 PM", "വട്ടപ്പാട്ട് HSS"]]], ["k6", "", [["9.30 AM", "ദഫ് മുട്ട് HS"], ["2.00 PM", "ദഫ് മുട്ട് HSS"]]], ["k7", "", [["9.30 AM", "മോണോ ആക്ട് HS (G)"], ["10.30 AM", "മോണോ ആക്ട് HS (B)"], ["2.00 PM", "കേരളനടനം HS (G)"]]], ["k8", "", [["9.30 AM", "ചവിട്ടുനാടകം HSS"]]], ["k9", "", [["9.30 AM", "കഥകളി സിംഗിൾ HSS (G)"], ["2.00 PM", "കഥകളി സിംഗിൾ HS (G)"]]], ["k10", "", [["9.30 AM", "മാപ്പിളപ്പാട്ട് HS (G)"], ["10.30 AM", "മാപ്പിളപ്പാട്ട് HSS (B)"], ["2.00 PM", "മാപ്പിളപ്പാട്ട് HS (B)"], ["4.00 PM", "മാപ്പിളപ്പാട്ട് HSS (G)"]]], ["k11", "", [["9.30 AM", "ശാസ്ത്രീയ സംഗീതം HS (B)"], ["12.30 PM", "ശാസ്ത്രീയ സംഗീതം HSS (B)"], ["3.30 PM", "ദേശഭക്തിഗാനം HS"]]], ["k12", "", [["9.30 AM", "പ്രസംഗം ഹിന്ദി HS"], ["10.30 AM", "പ്രസംഗം ഹിന്ദി HSS"], ["3.00 PM", "പദ്യം ചൊല്ലൽ ഹിന്ദി HS"], ["4.00 PM", "പദ്യം ചൊല്ലൽ ഹിന്ദി HSS"]]], ["k13", "", [["9.30 AM", "നാദസ്വരം HS"], ["1.00 PM", "നാദസ്വരം HSS"]]], ["k14", "", [["9.30 AM", "പദ്യം ചൊല്ലൽ തമിഴ് HS"], ["10.30 AM", "പദ്യം ചൊല്ലൽ തമിഴ് HSS"], ["2.00 PM", "പ്രസംഗം തമിഴ് HS"]]], ["k15", "", [["9.30 AM", "ചെണ്ടമേളം HSS"], ["2.00 PM", "ചെണ്ട/തായമ്പക HS"]]], ["k16", "", [["9.30 AM", "യക്ഷഗാനം HS"]]], ["k17", "സംസ്കൃതോത്സവം", [["9.30 AM", "പാഠകം HS (B)"], ["1.30 PM", "പാഠകം HS (G)"], ["5.00 PM", "ഗാനാലാപനം HS (B)"], ["6.30 PM", "ഗാനാലാപനം HS (G)"]]], ["k18", "സംസ്കൃതോത്സവം", [["9.30 AM", "കഥാരചന സംസ്കൃതം HSS (ജനറൽ)"], ["10.30 AM", "കവിതാരചന സംസ്കൃതം HSS (ജനറൽ)"]]], ["k19", "അറബിക് കലോത്സവം", [["9.30 AM", "സംഘഗാനം HS"], ["2.00 PM", "കഥാപ്രസംഗം HS"]]], ["k20", "അറബിക് കലോത്സവം", [["9.30 AM", "ഉപന്യാസ രചന HS"], ["10.30 AM", "കഥാരചന HS"], ["2.00 PM", "പ്രസംഗം HS"]]], ["k21", "", [["9.30 AM", "പൂരക്കളി HSS"]]], ["k22", "", [["9.30 AM", "തുള്ളൽ HSS (B)"], ["2.00 PM", "തുള്ളൽ HSS (G)"]]], ["k23", "", [["9.30 AM", "ചിത്രരചന പെൻസിൽ HSS"], ["10.30 AM", "ചിത്രരചന ജലച്ചായം HSS"], ["2.00 PM", "ചിത്രരചന എണ്ണച്ചായം HSS"]]], ["k24", "", [["9.30 AM", "കഥാരചന ഹിന്ദി HSS"], ["10.30 AM", "കവിതാരചന ഹിന്ദി HSS"], ["2.00 PM", "ഉപന്യാസ രചന ഹിന്ദി HSS"]]], ["k25", "", [["9.30 AM", "കഥാരചന ഇംഗ്ലീഷ് HS"], ["10.30 AM", "കഥാരചന ഇംഗ്ലീഷ് HSS"], ["2.00 PM", "ഉപന്യാസ രചന ഇംഗ്ലീഷ് HS"]]], ["k26", "", [["9.30 AM", "ബാൻഡ് മേളം HS"]]]],
+ 7:[["k1", "", [["9.30 AM", "മലപ്പുലയ ആട്ടം HS"], ["2.00 PM", "സംഘനൃത്തം HSS"]]], ["k2", "", [["9.30 AM", "നാടൻപാട്ട് HS"], ["2.00 PM", "നാടൻപാട്ട് HSS"]]], ["k3", "", [["9.30 AM", "കോൽക്കളി HSS"], ["2.00 PM", "വൃന്ദവാദ്യം HSS"]]], ["k4", "", [["9.30 AM", "പരിചമുട്ട് HSS"], ["2.00 PM", "വട്ടപ്പാട്ട് HS"]]], ["k5", "", [["9.30 AM", "കേരളനടനം HS (B)"], ["2.00 PM", "മലപ്പുലയ ആട്ടം HSS"]]], ["k6", "", [["9.30 AM", "കേരളനടനം HSS (G)"], ["2.00 PM", "കുച്ചുപ്പുടി HSS (B)"]]], ["k7", "", [["9.30 AM", "മോണോ ആക്ട് HSS (G)"], ["10.30 AM", "മോണോ ആക്ട് HSS (B)"], ["12.30 PM", "തബല HS"], ["3.30 PM", "തബല HSS"]]], ["k8", "", [["9.30 AM", "നാടകം HS"]]], ["k9", "", [["9.30 AM", "കൂടിയാട്ടം HSS"]]], ["k10", "", [["9.30 AM", "വയലിൻ വെസ്റ്റേൺ HS"], ["1.00 PM", "വയലിൻ വെസ്റ്റേൺ HSS"], ["4.30 PM", "വയലിൻ പൗരസ്ത്യം HS"]]], ["k11", "", [["9.30 AM", "കഥകളി സംഗീതം HS (G)"], ["1.00 PM", "ശാസ്ത്രീയ സംഗീതം HS (G)"], ["4.00 PM", "ശാസ്ത്രീയ സംഗീതം HSS (G)"]]], ["k12", "", [["9.30 AM", "വഞ്ചിപ്പാട്ട് HS"], ["2.00 PM", "വഞ്ചിപ്പാട്ട് HSS"]]], ["k13", "", [["9.30 AM", "പദ്യം ചൊല്ലൽ ഉറുദു HSS"], ["12.00 PM", "പദ്യം ചൊല്ലൽ ഉറുദു HS"], ["3.00 PM", "പ്രസംഗം ഉറുദു HSS"], ["5.00 PM", "പ്രസംഗം ഉറുദു HS"]]], ["k14", "", [["9.30 AM", "കാവ്യകേളി HS"], ["12.00 PM", "കാവ്യകേളി HSS"], ["2.00 PM", "അക്ഷരശ്ലോകം HS"], ["4.00 PM", "അക്ഷരശ്ലോകം HSS"]]], ["k15", "", [["9.30 AM", "മൃദംഗം HSS"], ["1.00 PM", "മദ്ദളം HSS"], ["3.00 PM", "മൃദംഗം/ഗഞ്ചിറ/ഘടം HS"]]], ["k16", "", [["9.30 AM", "ഇംഗ്ലീഷ് സ്കിറ്റ് HSS"]]], ["k17", "", [["9.30 AM", "കഥാപ്രസംഗം HSS"], ["2.00 PM", "കഥാപ്രസംഗം HS"]]], ["k19", "", [["9.30 AM", "സംഘഗാനം ഉറുദു HS"]]], ["k20", "അറബിക് കലോത്സവം", [["9.30 AM", "വിവർത്തനം HS"], ["12.00 PM", "പോസ്റ്റർ രചന HS"]]], ["k21", "അറബിക് കലോത്സവം", [["9.30 AM", "അറബിക് നാടകം HS"]]], ["k22", "സംസ്കൃതോത്സവം", [["9.30 AM", "സംസ്കൃതം സെമിനാർ"], ["10.30 AM", "അക്ഷരശ്ലോകം HS"], ["1.00 PM", "വന്ദേമാതരം HS"], ["3.00 PM", "സംഘഗാനം HS"]]], ["k23", "", [["9.30 AM", "കഥാരചന ഉറുദു HS"], ["10.30 AM", "കഥാരചന ഉറുദു HSS"], ["12.00 PM", "കവിതാരചന ഉറുദു HS"], ["3.00 PM", "കവിതാരചന ഉറുദു HSS"]]], ["k24", "", [["9.30 AM", "കഥാരചന ഹിന്ദി HS"], ["10.30 AM", "കവിതാരചന ഹിന്ദി HS"], ["3.00 PM", "ഉപന്യാസ രചന ഹിന്ദി HS"]]], ["k25", "", [["9.30 AM", "കവിതാരചന ഇംഗ്ലീഷ് HS"], ["10.30 AM", "കവിതാരചന ഇംഗ്ലീഷ് HSS"], ["2.00 PM", "ഉപന്യാസ രചന ഇംഗ്ലീഷ് HSS"]]]],
+ 8:[["k1", "", [["9.00 AM", "നാടോടിനൃത്തം HSS (B)"], ["4.00 PM", "സമാപന സമ്മേളനം"]]], ["k2", "", [["9.00 AM", "മിമിക്രി HS (G)"], ["11.30 AM", "മിമിക്രി HS (B)"]]], ["k3", "", [["9.00 AM", "നാടോടിനൃത്തം HS (B)"]]], ["k4", "", [["9.00 AM", "മൂകാഭിനയം HSS"]]], ["k11", "", [["9.00 AM", "വയലിൻ ഓറിയന്റൽ HSS"]]]]
+};
 
 const DAYS=[[4,'തിങ്കൾ','Mon','#2563eb','ഒന്നാം ദിവസം',10],[5,'ചൊവ്വ','Tue','#d6177a','രണ്ടാം ദിവസം',11],[6,'ബുധൻ','Wed','#e8590c','മൂന്നാം ദിവസം',11],[7,'വ്യാഴം','Thu','#0e9aa0','നാലാം ദിവസം',11],[8,'വെള്ളി','Fri','#7b4bb7','അഞ്ചാം ദിവസം',11]];
 const DB_={};DAYS.forEach(d=>DB_[d[0]]=d);
@@ -1423,7 +1484,7 @@ function renderHome(){
    <p class="gov">കേരള സർക്കാർ · പൊതുവിദ്യാഭ്യാസ വകുപ്പ്</p>
    <div class="tline"><div class="tcol"><p class="k"><span class="n65">65</span>-ാമത്</p><h2 class="ttlimg"><img src="${IMG.title}" alt="കേരള സ്കൂൾ കലോത്സവം"></h2><p class="k2 sttl"><i class="orn"></i><span class="stt">സംസ്ഥാന തലം</span><b class="sty">2027</b><i class="orn r"></i></p></div></div>
    <div class="meta"><span>📅 ജനുവരി <b>4 – 8</b> · <b>2027</b></span><span>📍 എറണാകുളം</span><span>🎭 <b>${V.length}</b> വേദികൾ</span></div>
-   <div class="pubc"><span class="pl">Created by</span><b>റിസപ്ഷൻ കമ്മിറ്റി</b></div>
+   <div class="pubrow"><div class="pubc"><span class="pl">Created by</span><b>റിസപ്ഷൻ കമ്മിറ്റി</b></div><button type="button" class="instbtn" data-install aria-label="Install App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg><span>Install App</span></button></div>
    <button type="button" class="cdbox" id="cd"></button>
   </div>
   <button type="button" class="down" data-scroll="daystrip" aria-label="താഴേക്ക്"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1779,6 +1840,9 @@ const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_)
 let lastSig='';
 function applyData(d,quiet){
  d=d||{};KEYS.forEach(k=>{ST[k]=(d[k]!==undefined&&d[k]!==null)?d[k]:clone(DEF[k])});
+ /* പ്രോഗ്രാം നോട്ടീസ് പ്രകാരമുള്ള വേദികളും (k1–k26) സമയക്രമവും: പഴയ ഡാറ്റയാണെങ്കിൽ പുതിയതിലേക്ക് മാറ്റും */
+ if(!(Array.isArray(ST.venues)&&ST.venues.some(x=>/^k\d+$/.test(x.id||x.uid||''))))ST.venues=clone(DEF.venues);
+ if(!(Array.isArray(ST.schedule)&&ST.schedule.some(x=>/^k\d+$/.test(x.v||''))))ST.schedule=clone(DEF.schedule);
  setVenues(ST.venues);setItems(ST.schedule);
  const sig=JSON.stringify(d);if(sig===lastSig)return;lastSig=sig;
  if(!quiet)refreshUI();

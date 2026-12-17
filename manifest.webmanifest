@@ -1,0 +1,19 @@
+{
+  "name": "കേരള സ്കൂൾ കലോത്സവം 2027 · Kala Connect",
+  "short_name": "Kalolsavam 2027",
+  "description": "65-ാമത് കേരള സ്കൂൾ കലോത്സവം · എറണാകുളം · ജനുവരി 4–8, 2027 — മത്സര സമയക്രമം, വേദികൾ, അറിയിപ്പുകൾ",
+  "lang": "ml",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf1",
+  "theme_color": "#0a1f4d",
+  "categories": ["education", "events"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
