@@ -1,5 +1,5 @@
 /* Kala Connect · കലോത്സവം 2027 — service worker (offline + install) */
-const CACHE = 'kalolsavam27-v1';
+const CACHE = 'kalolsavam27-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
