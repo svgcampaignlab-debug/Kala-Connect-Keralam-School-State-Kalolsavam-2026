@@ -1174,15 +1174,7 @@ html.is-app .instbtn{display:none}
 @media (prefers-reduced-motion:reduce){.tile .vl3d-in{animation:none}}
 .tile .livedot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:4px;vertical-align:middle;animation:livebl 1.2s steps(2,start) infinite}
 @keyframes livebl{to{visibility:hidden}}
-.vlive{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex}
-.vlive[hidden]{display:none}
-.vlive iframe{flex:1;width:100%;height:100%;border:0;background:#000}
-.vlive .vlbar{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));display:flex;gap:8px;opacity:.9}
-.vlive .vlbar button,.vlive .vlbar a{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
- background:rgba(0,0,0,.55);color:#fff;font:700 13px/1 "Outfit",system-ui,sans-serif;text-decoration:none;cursor:pointer;backdrop-filter:blur(6px)}
-.vlive .vlbar .vlx{font-size:18px;padding:0}
-.vlive .vlload{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 15px/1.4 "Outfit",system-ui,sans-serif;pointer-events:none;text-align:center}
-.vlive.ready .vlload{display:none}
+
 </style>
 </head>
 <body>
@@ -1246,31 +1238,11 @@ html.is-app .instbtn{display:none}
 <div class="lb" data-se id="lb" hidden><button class="x" id="lbx" aria-label="അടയ്ക്കുക">✕</button><button class="lbnav" id="lbp" aria-label="മുമ്പത്തേത്">‹</button><img id="lbimg" alt=""><button class="lbnav" id="lbn" aria-label="അടുത്തത്">›</button><p id="lbcap"></p></div>
 
 <script data-se>
-/* ===== KITE VICTERS LIVE — fullscreen player ===== */
+/* ===== KITE VICTERS LIVE — ബ്രൗസറിൽ നേരിട്ട് തുറക്കും ===== */
 (function(){
- var URL_='https://victers.kite.kerala.gov.in/victers_live/',box=null;
- function el(){if(box)return box;box=document.createElement('div');box.className='vlive';box.hidden=true;box.setAttribute('data-se','');box.setAttribute('role','dialog');box.setAttribute('aria-label','KITE VICTERS LIVE');
-  box.innerHTML='<div class="vlload">📺 KITE VICTERS LIVE<br><small>ലോഡ് ചെയ്യുന്നു…</small></div><iframe title="KITE VICTERS LIVE" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>'+
-   '<div class="vlbar"><a href="'+URL_+'" target="_blank" rel="noopener">↗ ബ്രൗസറിൽ</a><button type="button" class="vlx" aria-label="അടയ്ക്കുക">✕</button></div>';
-  box.querySelector('iframe').addEventListener('load',function(){box.classList.add('ready')});
-  box.querySelector('.vlx').onclick=function(){close(true)};
-  document.body.appendChild(box);return box}
- function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
- function open(){
-  var b=el(),f=b.querySelector('iframe');b.classList.remove('ready');f.src=URL_;b.hidden=false;document.documentElement.style.overflow='hidden';
-  var rq=b.requestFullscreen||b.webkitRequestFullscreen;
-  if(rq){try{var p=rq.call(b,{navigationUI:'hide'});p&&p.then&&p.then(function(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(function(){})}catch(_){}}).catch(function(){})}catch(_){}}
-  try{history.pushState({vlive:1},'')}catch(_){}
- }
- function close(fromBtn){
-  if(!box||box.hidden)return;
-  try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(_){}
-  if(fsEl()){var ex=document.exitFullscreen||document.webkitExitFullscreen;try{ex&&ex.call(document)}catch(_){}}
-  box.hidden=true;box.querySelector('iframe').src='about:blank';document.documentElement.style.overflow='';
-  if(fromBtn&&history.state&&history.state.vlive){try{history.back()}catch(_){}}
- }
+ var URL_='https://victers.kite.kerala.gov.in/victers_live/';
+ function open(){var w=null;try{w=window.open(URL_,'_blank','noopener')}catch(_){}if(!w){try{var a=document.createElement('a');a.href=URL_;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}catch(_){location.href=URL_}}}
  window.openVicters=open;
- addEventListener('popstate',function(){if(box&&!box.hidden)close(false)},true);
  document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href="#victers"],[data-victers]');if(!a)return;
   e.preventDefault();e.stopImmediatePropagation();open();
